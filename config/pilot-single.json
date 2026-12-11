@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "version": "five-category-candidates-v1",
+  "delivery": "instruction_edit_candidates",
+  "categories": ["漏油", "螺栓松动", "螺栓缺失", "裂纹", "部件形变"],
+  "snapshot": "runtime-data/vision/dataset-3373b25921b08277-f6a2334d/index.json",
+  "rules": "config/data-one-rules.json",
+  "generationConfig": "config/pilot-provider.json",
+  "visionModel": "gpt-6.1-sol",
+  "collectionOptions": ["calibration", "unassigned"],
+  "maxPlanRequests": 2,
+  "maxReviewRequests": 1,
+  "maxGenerationRequests": 1,
+  "batch_permitted": false,
+  "training_eligible": false,
+  "auto_approve_permitted": false,
+  "p4Acceptance": "engineering_and_human_review",
+  "statisticalCalibration": "deferred_pending_human_labels",
+  "futureCalibrationPairs": 50
+}

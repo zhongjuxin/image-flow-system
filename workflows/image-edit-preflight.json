@@ -1,0 +1,77 @@
+{
+  "name": "Image Edit — OFFLINE Preflight Only",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d1130960-96fb-45c8-8e55-e6c6a7d7a2e1",
+      "name": "Manual — No API Calls",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [\n  {\n    \"schema_version\": \"1.0\",\n    \"batch_id\": \"offline-pilot-001\",\n    \"task_id\": \"offline-task-001\",\n    \"source_id\": \"fixture-001\",\n    \"source_group_id\": \"fixture-group-001\",\n    \"split\": \"train\",\n    \"input_images\": [\n      \"examples/images/source-001.png\"\n    ],\n    \"edit_type\": \"background_change\",\n    \"instruction\": \"将背景改为纯灰色，保持矩形主体的形状、颜色和位置不变。\",\n    \"preserve_attributes\": [\n      \"主体形状\",\n      \"主体颜色\",\n      \"主体位置\"\n    ],\n    \"preset_id\": \"offline-image-edit-default\",\n    \"candidate_count\": 1,\n    \"require_pre_approval\": true,\n    \"require_post_review\": true,\n    \"rights\": {\n      \"source\": \"项目脚本绘制的几何 PNG 夹具，不是真实业务图片或模型输出\",\n      \"external_upload_authorized\": false,\n      \"training_use_authorized\": false\n    }\n  },\n  {\n    \"schema_version\": \"1.0\",\n    \"batch_id\": \"offline-pilot-001\",\n    \"task_id\": \"offline-task-002\",\n    \"source_id\": \"fixture-002\",\n    \"source_group_id\": \"fixture-group-002\",\n    \"split\": \"validation\",\n    \"input_images\": [\n      \"examples/images/source-002.png\"\n    ],\n    \"edit_type\": \"color_change\",\n    \"instruction\": \"将矩形主体改为蓝色，保持背景、形状和位置不变。\",\n    \"preserve_attributes\": [\n      \"背景\",\n      \"主体形状\",\n      \"主体位置\"\n    ],\n    \"preset_id\": \"offline-image-edit-default\",\n    \"candidate_count\": 1,\n    \"require_pre_approval\": true,\n    \"require_post_review\": true,\n    \"rights\": {\n      \"source\": \"项目脚本绘制的几何 PNG 夹具，不是真实业务图片或模型输出\",\n      \"external_upload_authorized\": false,\n      \"training_use_authorized\": false\n    }\n  },\n  {\n    \"schema_version\": \"1.0\",\n    \"batch_id\": \"offline-pilot-001\",\n    \"task_id\": \"offline-task-003\",\n    \"source_id\": \"fixture-003\",\n    \"source_group_id\": \"fixture-group-003\",\n    \"split\": \"test\",\n    \"input_images\": [\n      \"examples/images/source-003.png\"\n    ],\n    \"edit_type\": \"local_edit\",\n    \"instruction\": \"将矩形主体内部改为浅灰色，不修改主体外的任何区域。\",\n    \"preserve_attributes\": [\n      \"主体边界\",\n      \"主体位置\",\n      \"背景\"\n    ],\n    \"preset_id\": \"offline-image-edit-default\",\n    \"candidate_count\": 1,\n    \"require_pre_approval\": true,\n    \"require_post_review\": true,\n    \"rights\": {\n      \"source\": \"项目脚本绘制的几何 PNG 夹具，不是真实业务图片或模型输出\",\n      \"external_upload_authorized\": false,\n      \"training_use_authorized\": false\n    }\n  }\n].map(json => ({ json }));"
+      },
+      "id": "19ef2a12-d2ed-42f0-8baa-2395707067cc",
+      "name": "Three Synthetic Input Tasks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function validateSchema(value, schema, path = '$') {\n  const errors = [];\n  const fail = (message) => errors.push({ path, message });\n  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);\n  if ('const' in schema && !same(value, schema.const)) fail('不符合固定值要求');\n  if (schema.enum && !schema.enum.some((option) => same(value, option))) fail('不在允许值列表中');\n  const types = {\n    object: value !== null && typeof value === 'object' && !Array.isArray(value),\n    array: Array.isArray(value), string: typeof value === 'string',\n    boolean: typeof value === 'boolean', integer: Number.isSafeInteger(value),\n    number: typeof value === 'number' && Number.isFinite(value),\n  };\n  if (schema.type && !types[schema.type]) {\n    fail(`必须为 ${schema.type}`);\n    return errors;\n  }\n  if (schema.type === 'object') {\n    for (const key of schema.required ?? []) {\n      if (!Object.hasOwn(value, key)) errors.push({ path: `${path}.${key}`, message: '缺少必填字段' });\n    }\n    for (const key of Object.keys(value)) {\n      const child = schema.properties && Object.hasOwn(schema.properties, key) ? schema.properties[key] : undefined;\n      if (child) errors.push(...validateSchema(value[key], child, `${path}.${key}`));\n      else if (schema.additionalProperties === false) errors.push({ path, message: '包含未开放字段' });\n    }\n  }\n  if (schema.type === 'array') {\n    if (value.length < (schema.minItems ?? 0)) fail('数组项目不足');\n    if (value.length > (schema.maxItems ?? Infinity)) fail('数组项目过多');\n    if (schema.uniqueItems && new Set(value.map((item) => JSON.stringify(item))).size !== value.length) fail('数组不能包含重复项目');\n    if (schema.items) value.forEach((item, index) => errors.push(...validateSchema(item, schema.items, `${path}[${index}]`)));\n  }\n  if (schema.type === 'string') {\n    const length = [...value].length;\n    if (length < (schema.minLength ?? 0) || length > (schema.maxLength ?? Infinity)) fail('字符串长度不符合要求');\n    if (value.trim().length === 0) fail('不能是空白字符串');\n    if (schema.pattern && !new RegExp(schema.pattern).test(value)) fail('字符串格式不合法');\n  }\n  if (schema.type === 'integer' || schema.type === 'number') {\n    if (value < (schema.minimum ?? -Infinity) || value > (schema.maximum ?? Infinity)) fail('数值超出允许范围');\n  }\n  return errors;\n}\n\nfunction isSafeInputPath(value) {\n  return typeof value === 'string'\n    && /^(inputs|examples\\/images)\\/[A-Za-z0-9_/-]+\\.png$/.test(value)\n    && !value.split('/').some((part) => part === '.' || part === '..' || part === '')\n    && !value.split('/').some((part) => /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\\.|$)/i.test(part));\n}\n\nfunction preflight(tasks, schema, preset, limits) {\n  const errors = [];\n  const blockers = new Set(['真实 API 仍禁用；必须完成阶段 0 核准和独立接入验证']);\n  if (!Array.isArray(tasks) || tasks.length === 0) return { valid: false, api_call_permitted: false, errors: [{ path: '$', message: '至少需要一条任务' }], blockers: [...blockers], prepared_tasks: [] };\n  if (!Number.isSafeInteger(limits.max_tasks) || !Number.isSafeInteger(limits.max_total_candidates) || !Number.isSafeInteger(limits.max_candidates_per_task) || limits.max_tasks < 1 || limits.max_total_candidates < 1 || limits.max_candidates_per_task < 1 || limits.real_api_enabled !== false) {\n    errors.push({ path: '$limits', message: '离线限额无效或试图启用真实 API' });\n  }\n  if (tasks.length > limits.max_tasks) errors.push({ path: '$', message: '任务数量超过离线批次上限' });\n  if (preset.status !== 'offline_only' || preset.model !== null || preset.provider_ref !== null || preset.require_pre_approval !== true || preset.require_post_review !== true || preset.candidate_count !== 1 || Object.keys(preset.parameters ?? {}).length !== 0) {\n    errors.push({ path: '$preset', message: '离线预设必须保持未绑定接口、空参数和双重人工关口' });\n  }\n  const ids = new Set();\n  const groups = new Map();\n  const sources = new Map();\n  const paths = new Map();\n  const batchIds = new Set();\n  const prepared = [];\n  let candidates = 0;\n  tasks.forEach((task, index) => {\n    const path = `$[${index}]`;\n    const taskErrors = validateSchema(task, schema, path);\n    errors.push(...taskErrors);\n    if (taskErrors.length) return;\n    batchIds.add(task.batch_id);\n    if (ids.has(task.task_id)) errors.push({ path, message: '同一输入中 task_id 重复；未进行任何生成' });\n    ids.add(task.task_id);\n    if (task.preset_id !== preset.preset_id) errors.push({ path, message: '未知预设' });\n    if (task.candidate_count > limits.max_candidates_per_task) errors.push({ path, message: '候选数量超过限制' });\n    candidates += task.candidate_count;\n    for (const image of task.input_images) {\n      if (!isSafeInputPath(image)) errors.push({ path: `${path}.input_images`, message: '仅允许受控目录内的相对 PNG 路径' });\n      const previousPath = paths.get(image);\n      if (previousPath && previousPath !== task.source_id) errors.push({ path, message: '同一图片路径不能声明不同 source_id' });\n      paths.set(image, task.source_id);\n    }\n    const signature = JSON.stringify([task.source_group_id, task.split, task.input_images]);\n    if (sources.has(task.source_id) && sources.get(task.source_id) !== signature) errors.push({ path, message: '同一原图的路径、分组和划分必须一致' });\n    sources.set(task.source_id, signature);\n    if (groups.has(task.source_group_id) && groups.get(task.source_group_id) !== task.split) errors.push({ path, message: '同源分组不能跨训练、验证或测试划分' });\n    groups.set(task.source_group_id, task.split);\n    if (!task.rights.external_upload_authorized) blockers.add('至少一条任务未获得图片对外上传授权');\n    if (!task.rights.training_use_authorized) blockers.add('至少一条任务未确认原图训练用途授权');\n    prepared.push({ ...task, original_instruction: task.instruction, generation_instruction: task.instruction, preset_version: preset.preset_version, parameters: {}, status: 'offline_validated' });\n  });\n  if (batchIds.size > 1) errors.push({ path: '$', message: '一次预检只接受同一批次' });\n  if (candidates > limits.max_total_candidates) errors.push({ path: '$', message: '总候选数量超过离线上限' });\n  return {\n    schema_version: '1.0', mode: 'offline_preflight', valid: errors.length === 0,\n    api_call_permitted: false, generated_image_count: 0,\n    task_count: tasks.length, candidate_count: candidates,\n    errors, blockers: [...blockers], file_checks_performed: false,\n    prepared_tasks: errors.length ? [] : prepared,\n  };\n}\n\nconst schema = {\"$schema\":\"https://json-schema.org/draft/2020-12/schema\",\"$id\":\"urn:image-workflows:task:1.0\",\"title\":\"Image edit task input\",\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"schema_version\",\"batch_id\",\"task_id\",\"source_id\",\"source_group_id\",\"split\",\"input_images\",\"edit_type\",\"instruction\",\"preserve_attributes\",\"preset_id\",\"candidate_count\",\"require_pre_approval\",\"require_post_review\",\"rights\"],\"properties\":{\"schema_version\":{\"const\":\"1.0\"},\"batch_id\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$\"},\"task_id\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$\"},\"source_id\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$\"},\"source_group_id\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$\"},\"split\":{\"enum\":[\"train\",\"validation\",\"test\"]},\"input_images\":{\"type\":\"array\",\"minItems\":1,\"maxItems\":1,\"uniqueItems\":true,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":240}},\"edit_type\":{\"enum\":[\"background_change\",\"color_change\",\"object_removal\",\"text_change\",\"local_edit\"]},\"instruction\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":4000},\"preserve_attributes\":{\"type\":\"array\",\"maxItems\":20,\"uniqueItems\":true,\"items\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":200}},\"preset_id\":{\"type\":\"string\",\"pattern\":\"^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$\"},\"candidate_count\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":1},\"require_pre_approval\":{\"const\":true},\"require_post_review\":{\"const\":true},\"rights\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"source\",\"external_upload_authorized\",\"training_use_authorized\"],\"properties\":{\"source\":{\"type\":\"string\",\"minLength\":1,\"maxLength\":500},\"external_upload_authorized\":{\"type\":\"boolean\"},\"training_use_authorized\":{\"type\":\"boolean\"}}}}};\nconst preset = {\"schema_version\":\"1.0\",\"preset_version\":\"0.1.0\",\"preset_id\":\"offline-image-edit-default\",\"status\":\"offline_only\",\"provider_ref\":null,\"model\":null,\"candidate_count\":1,\"parameters\":{},\"require_pre_approval\":true,\"require_post_review\":true};\nconst limits = {\"max_tasks\":3,\"max_candidates_per_task\":1,\"max_total_candidates\":3,\"max_input_bytes\":10485760,\"max_pixels\":25000000,\"allowed_formats\":[\"png\"],\"real_api_enabled\":false};\nconst report = preflight($input.all().map(item => item.json), schema, preset, limits);\nreturn [{ json: report }];\n"
+      },
+      "id": "f258581d-5d0b-408b-8428-92b4940bb1b6",
+      "name": "Validate — API Permanently Blocked",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual — No API Calls": {
+      "main": [
+        [
+          {
+            "node": "Three Synthetic Input Tasks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Three Synthetic Input Tasks": {
+      "main": [
+        [
+          {
+            "node": "Validate — API Permanently Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "version": "data-one-draft-1",
+  "approved": true,
+  "approval_scope": "single selected source planning calibration only; formal batch testing remains disabled",
+  "batch_permitted": false,
+  "source_root": "G:/原图数据/data-origin-one",
+  "reference_root": "G:/Image生图数据/date-ai-one",
+  "common": {
+    "required_preserves": ["non_target_structure", "camera_view", "background", "lighting", "non_target_text", "non_target_count"],
+    "judgment_scope": ["指令执行", "非目标保护项", "可见伪影", "物理外观合理性"],
+    "human_only": ["训练用途与业务可用性", "精确尺寸位置测量", "合规肖像权品牌", "无法看清的部位"],
+    "review_reasons": ["MATCHES_INSTRUCTION", "INSTRUCTION_NOT_EXECUTED", "SUBJECT_CHANGED", "TEXT_CHANGED", "ARTIFACTS", "EXTRA_OBJECTS", "NOT_VISIBLE", "UNCERTAIN"],
+    "invariant": "允许目标缺陷引起必要的局部变化，其余区域不无故改变；不适合就转人工。"
+  },
+  "categories": [
+    { "id": "square-hole-lock", "category": "方孔锁未锁紧", "allowed_changes": ["可见方孔锁目标处未旋到位或未扣紧状态"], "avoid": ["凭空新增锁", "改变整个门板结构"], "unsuitable": ["锁体与锁舌不可见", "无法判断合理开启方向"] },
+    { "id": "paint-peeling", "category": "油漆剥落", "allowed_changes": ["目标涂层局部剥落及合理基材露出"], "avoid": ["把整件设备重新着色", "生成无关裂纹或油迹"], "unsuitable": ["没有可辨涂层表面"] },
+    { "id": "oil-leak", "category": "漏油", "allowed_changes": ["可见接口接缝密封位置的局部渗油油迹"], "avoid": ["无来源的悬浮油滴", "大范围不合理淹没", "凭空添加管路"], "unsuitable": ["没有合理渗漏部位", "接缝不可辨认"] },
+    { "id": "cable-duct-loose", "category": "线缆风管松动", "allowed_changes": ["目标线缆或风管固定点松脱及必要局部位移"], "avoid": ["任意改变整套走线", "无连接依据的悬空结构"], "unsuitable": ["固定点或管线走向不可见"] },
+    { "id": "bolt-loose", "category": "螺栓松动", "allowed_changes": ["目标螺栓局部退出间隙或未压紧状态"], "avoid": ["直接删掉螺栓冒充松动", "增加额外紧固件"], "unsuitable": ["螺栓头和接触位置不可辨"] },
+    { "id": "bolt-missing", "category": "螺栓缺失", "allowed_changes": ["目标螺栓移除并呈现合理安装孔接触痕迹"], "avoid": ["保留螺栓头却称缺失", "改变周围其它螺栓数量"], "unsuitable": ["无法辨认目标安装位置"] },
+    { "id": "crack", "category": "裂纹", "allowed_changes": ["可见部件目标表面局部裂纹"], "avoid": ["漂浮黑线", "与材质厚度不符的巨大断口", "无关表面整体破坏"], "unsuitable": ["目标材质表面不可辨"] },
+    { "id": "component-deformation", "category": "部件形变", "allowed_changes": ["目标部件合理的局部弯曲凹陷或形变"], "avoid": ["全图几何扭曲", "无关部件同时变形"], "unsuitable": ["无法明确目标边界或结构关系"] }
+  ]
+}

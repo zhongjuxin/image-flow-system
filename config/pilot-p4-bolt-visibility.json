@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "approved": true,
+  "id": "p4-bolt-loose-000219-visible-v1",
+  "approval_scope": "one bolt-loose visibility refinement generation and one paired review; keep predecessor and all other accepted categories unchanged",
+  "batch_permitted": false,
+  "previousDirectory": "runtime-data/p4-calibration/data-one-p4-closeout-v1/p4-bolt-loose-000219-v1/sample-attempt-3",
+  "previousSampleId": "p4-bolt-loose-000219-dns-recovery3",
+  "previousResultSha256": "e9ae723e9844543a66e3eef38765c87451ee8f6432f013f91b9f3f9efe67029f",
+  "previousOutputSha256": "9a40d1bd5e1b50da26ff4e97c8ce548699b40cb5a2f31ab0917c386a9e7c9514",
+  "previousHumanOperationId": "user-bolt-loose-visibility-review-v1",
+  "snapshot": "runtime-data/vision/dataset-3373b25921b08277-f6a2334d/index.json",
+  "datasetId": "3373b25921b0827790ee84208f81a92430f918a0822840abcb757f2ddb1bdef1",
+  "sourceId": "source-a648c3af37232669de4e335b",
+  "sourceSha256": "b7339dd840f0d8743198e2a25765bec00e87ab5bc170ec0cb4b7ed54800dd7ec",
+  "instruction": "仅编辑图像中央偏下、带红色标记的大六角螺栓，使其沿自身轴向适度退出，螺栓头承压面与原接触面之间形成连续、清楚可见的局部间隙，并显露合理的螺栓侧面或连接处。松动状态应在整图正常查看时能够辨认，不依赖极端放大；比轻微未压紧更明显，但不夸张断开。保持螺栓仍合理啮合、轴线与连接关系成立，不删除螺栓，不让它悬空，不新增紧固件；保留螺栓形状、红色标记与原有材质，只调整退出带来的局部遮挡和真实阴影。除该目标紧固位置及必要局部影响外，其余部件、文字、数量、视角、背景和原有光照保持不变；不得用全图增亮、改变视角或重画结构代替松动效果。",
+  "generationModel": "gpt-image-2.5-sunburst",
+  "reviewModel": "gpt-6.1-sol",
+  "baseUrl": "https://api.example.com/v1",
+  "allowedHosts": ["api.example.com"],
+  "maxGenerationRequests": 1,
+  "maxReviewRequests": 1,
+  "source_upload_authorized": true,
+  "review_upload_authorized": true,
+  "training_eligible": false,
+  "rule": {
+    "id": "bolt-loose",
+    "version": "bolt-visibility-v1",
+    "approved": true,
+    "category": "螺栓松动",
+    "allowed_changes": ["目标螺栓适度轴向退出和承压面间隙", "必要局部遮挡与阴影"],
+    "required_preserves": ["non_target_structure", "camera_view", "background", "lighting", "non_target_text", "non_target_count"],
+    "visibility": {
+      "required": true,
+      "standard": "整图正常查看时目标松动和承压面间隙清楚可辨，不依赖极端放大；不作精确毫米测量。",
+      "too_subtle_reason": "DEFECT_TOO_SUBTLE"
+    },
+    "avoid": ["删除或悬空螺栓", "夸张断开或破坏啮合", "增加紧固件", "全图增亮或视角变化"],
+    "unsuitable": ["目标处太暗或角度不足导致无法可靠观察间隙时转人工"]
+  },
+  "quotaApproval": {
+    "approved": true,
+    "id": "p4-bolt-visibility-extension-one",
+    "previousLimit": 10,
+    "additionalRequests": 1,
+    "operationIds": ["p4-bolt-loose-000219-visible-v1"],
+    "evidenceRef": "user-approved-bolt-visibility-improvement",
+    "batch_permitted": false
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+runtime-data/
+inputs/
+.zcode/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+.DS_Store
+Thumbs.db

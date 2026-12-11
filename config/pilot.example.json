@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "mode": "simulation_only",
+  "real_api_enabled": false,
+  "count": 300,
+  "concurrency": 4,
+  "max_requests": 300,
+  "budget_unit": "simulation_units_not_currency",
+  "data_root": "runtime-data/pilot",
+  "playground_contract": {
+    "base_url": "https://api.example.com/v1",
+    "endpoint": "images/edits",
+    "image_field": "image[]",
+    "model": null,
+    "model_confirmation_required": true,
+    "source_document_model": "gpt-image-2",
+    "user_reported_model": "gpt-image-sunburst",
+    "response_modes": ["data[0].b64_json", "data[0].url"],
+    "status": "offline_request_contract_only_not_api_verified"
+  },
+  "safety": {
+    "external_requests_allowed": false,
+    "production_generation_allowed": false,
+    "training_eligible": false,
+    "unknown_auto_resubmit": false,
+    "actor_is_authenticated": false
+  }
+}

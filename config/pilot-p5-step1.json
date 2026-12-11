@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "version": "p5-step1-v1",
+  "id": "p5-step1-bolt-missing-000221",
+  "approved": true,
+  "approved_by": "local-owner",
+  "approved_at": "2026-11-05",
+  "evidence": "user-approved-P5-entry",
+  "batch_permitted": false,
+  "training_eligible": false,
+  "auto_approve_permitted": false,
+  "sourceId": "source-978fd2ac081e6425bde217e7",
+  "category": "螺栓缺失",
+  "collection": "unassigned",
+  "planRunId": "p5-step1-plan",
+  "generateRunId": "p5-step1-gen",
+  "operationIds": {
+    "plan": "p5-step1-plan",
+    "generate": "p5-step1-gen"
+  },
+  "quotaApproval": {
+    "approved": true,
+    "id": "p5-step1-extension-one",
+    "previousLimit": 10,
+    "additionalRequests": 1,
+    "operationIds": ["p5-step1-gen"],
+    "evidenceRef": "user-approved-P5-entry-2026-11-05"
+  },
+  "expected": {
+    "plan_requests_max": 2,
+    "generation_requests": 1,
+    "review_requests": 1
+  },
+  "notes": "P5 first real image. Frozen source group_000221; plan once, select one variant, generate once, review once. Stop after AI review; human decides. No batch expansion, no training use, no automatic approval."
+}

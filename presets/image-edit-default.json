@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "preset_version": "0.1.0",
+  "preset_id": "offline-image-edit-default",
+  "status": "offline_only",
+  "provider_ref": null,
+  "model": null,
+  "candidate_count": 1,
+  "parameters": {},
+  "require_pre_approval": true,
+  "require_post_review": true
+}

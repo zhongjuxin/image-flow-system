@@ -1,0 +1,32 @@
+{
+  "name": "image-workflow",
+  "version": "0.3.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "n8n + API 图生图训练数据工作流的本地模拟与验收工具",
+  "engines": { "node": ">=24.0.0" },
+  "scripts": {
+    "test": "node --test",
+    "preflight": "node scripts/preflight.mjs",
+    "readiness": "node scripts/check-readiness.mjs",
+    "build": "node scripts/build-workflow.mjs && node scripts/build-image-workflows.mjs",
+    "build:check": "node scripts/build-workflow.mjs --check && node scripts/build-image-workflows.mjs --check",
+    "validate": "node scripts/validate-project.mjs",
+    "serve": "node scripts/serve.mjs",
+    "demo": "node scripts/offline.mjs demo",
+    "stack:up": "docker compose -f deployment/compose.yaml up -d",
+    "stack:down": "docker compose -f deployment/compose.yaml down",
+    "stack:status": "docker compose -f deployment/compose.yaml ps",
+    "stack:logs": "docker compose -f deployment/compose.yaml logs --tail 50",
+    "import:workflows": "docker compose -f deployment/compose.yaml exec -T n8n n8n import:workflow --separate --input=/workflows",
+    "verify:n8n": "node scripts/verify-n8n.mjs",
+    "pilot": "node scripts/pilot-run.mjs",
+    "pilot:serve": "node scripts/pilot-serve.mjs 3211",
+    "pilot:fake:20": "node scripts/pilot-run.mjs --provider fake --count 20 --concurrency 4",
+    "pilot:fake:300": "node scripts/pilot-run.mjs --provider fake --count 300 --concurrency 4",
+    "pilot:fake:1000": "node scripts/pilot-run.mjs --provider fake --count 1000 --concurrency 4",
+    "pilot:benchmark": "node scripts/benchmark-pilot.mjs --mode metadata-only --tasks 100000",
+    "pilot:workflows": "node scripts/build-pilot-workflows.mjs"
+  }
+}

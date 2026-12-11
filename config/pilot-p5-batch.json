@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "version": "p5-batch-v1",
+  "id": "p5-remaining-19",
+  "approved": true,
+  "approved_by": "local-owner",
+  "approved_at": "2026-11-10",
+  "evidence": "user-approved-P5-remaining-19",
+  "p5_batch_permitted": true,
+  "batch_permitted": false,
+  "training_eligible": false,
+  "auto_approve_permitted": false,
+  "collection": "unassigned",
+  "expected": {
+    "generations": 19,
+    "plan_sources": 10,
+    "vision_max": 39,
+    "categories": {
+      "螺栓松动": 7,
+      "螺栓缺失": 6,
+      "部件形变": 6
+    }
+  },
+  "grants": [
+    {
+      "approved": true,
+      "id": "p5-batch-extension-a",
+      "previousLimit": 10,
+      "additionalRequests": 10,
+      "operationIds": [
+        "p5-bolt-loose-220-a",
+        "p5-bolt-loose-220-b",
+        "p5-bolt-loose-222-a",
+        "p5-bolt-loose-222-b",
+        "p5-bolt-loose-237-a",
+        "p5-bolt-loose-237-b",
+        "p5-bolt-loose-242-a",
+        "p5-bolt-missing-225-a",
+        "p5-bolt-missing-225-b",
+        "p5-bolt-missing-251-a"
+      ],
+      "evidenceRef": "user-approved-P5-remaining-19-2026-11-10"
+    },
+    {
+      "approved": true,
+      "id": "p5-batch-extension-b",
+      "previousLimit": 10,
+      "additionalRequests": 9,
+      "operationIds": [
+        "p5-bolt-missing-251-b",
+        "p5-bolt-missing-279-a",
+        "p5-bolt-missing-279-b",
+        "p5-deformation-309-a",
+        "p5-deformation-309-b",
+        "p5-deformation-310-a",
+        "p5-deformation-310-b",
+        "p5-deformation-321-a",
+        "p5-deformation-321-b"
+      ],
+      "evidenceRef": "user-approved-P5-remaining-19-2026-11-10"
+    }
+  ],
+  "entries": [
+    {
+      "key": "bolt-loose-220",
+      "category": "螺栓松动",
+      "sourceId": "source-3c4ac44b16a19c933eefe6a1",
+      "planRunId": "p5-plan-bolt-loose-220",
+      "planOperationId": "p5-plan-bolt-loose-220",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-loose-220-a",
+          "operationId": "p5-bolt-loose-220-a",
+          "quotaGrantId": "p5-batch-extension-a"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-bolt-loose-220-b",
+          "operationId": "p5-bolt-loose-220-b",
+          "quotaGrantId": "p5-batch-extension-a"
+        }
+      ]
+    },
+    {
+      "key": "bolt-loose-260",
+      "category": "螺栓松动",
+      "sourceId": "source-b9f9db75791a599f90c3dc10",
+      "planRunId": "p5-plan-bolt-loose-260",
+      "planOperationId": "p5-plan-bolt-loose-260",
+      "note": "source replaced from group_000222 after REQUIRED_PRESERVES_MISSING; operation IDs and quota grant A retained",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-loose-222-a",
+          "operationId": "p5-bolt-loose-222-a",
+          "quotaGrantId": "p5-batch-extension-a"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-bolt-loose-222-b",
+          "operationId": "p5-bolt-loose-222-b",
+          "quotaGrantId": "p5-batch-extension-a"
+        }
+      ]
+    },
+    {
+      "key": "bolt-loose-237",
+      "category": "螺栓松动",
+      "sourceId": "source-6d6c190698ea4d0be5e70293",
+      "planRunId": "p5-plan-bolt-loose-237",
+      "planOperationId": "p5-plan-bolt-loose-237",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-loose-237-a",
+          "operationId": "p5-bolt-loose-237-a",
+          "quotaGrantId": "p5-batch-extension-a"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-bolt-loose-237-b",
+          "operationId": "p5-bolt-loose-237-b",
+          "quotaGrantId": "p5-batch-extension-a"
+        }
+      ]
+    },
+    {
+      "key": "bolt-loose-242",
+      "category": "螺栓松动",
+      "sourceId": "source-85cd881d9bf7ee4011855c91",
+      "planRunId": "p5-plan-bolt-loose-242",
+      "planOperationId": "p5-plan-bolt-loose-242",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-loose-242-a",
+          "operationId": "p5-bolt-loose-242-a",
+          "quotaGrantId": "p5-batch-extension-a"
+        }
+      ]
+    },
+    {
+      "key": "bolt-missing-225",
+      "category": "螺栓缺失",
+      "sourceId": "source-cbcf58494870faf72d039abd",
+      "planRunId": "p5-plan-bolt-missing-225",
+      "planOperationId": "p5-plan-bolt-missing-225",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-missing-225-a",
+          "operationId": "p5-bolt-missing-225-a",
+          "quotaGrantId": "p5-batch-extension-a"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-bolt-missing-225-b",
+          "operationId": "p5-bolt-missing-225-b",
+          "quotaGrantId": "p5-batch-extension-a"
+        }
+      ]
+    },
+    {
+      "key": "bolt-missing-251",
+      "category": "螺栓缺失",
+      "sourceId": "source-87fc05f2f1acdadc6ed4f65b",
+      "planRunId": "p5-plan-bolt-missing-251",
+      "planOperationId": "p5-plan-bolt-missing-251",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-missing-251-a",
+          "operationId": "p5-bolt-missing-251-a",
+          "quotaGrantId": "p5-batch-extension-a"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-bolt-missing-251-b",
+          "operationId": "p5-bolt-missing-251-b",
+          "quotaGrantId": "p5-batch-extension-b"
+        }
+      ]
+    },
+    {
+      "key": "bolt-missing-279",
+      "category": "螺栓缺失",
+      "sourceId": "source-2462f9f43225faf6846b8b82",
+      "planRunId": "p5-plan-bolt-missing-279",
+      "planOperationId": "p5-plan-bolt-missing-279",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-bolt-missing-279-a",
+          "operationId": "p5-bolt-missing-279-a",
+          "quotaGrantId": "p5-batch-extension-b"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-bolt-missing-279-b",
+          "operationId": "p5-bolt-missing-279-b",
+          "quotaGrantId": "p5-batch-extension-b"
+        }
+      ]
+    },
+    {
+      "key": "deformation-309",
+      "category": "部件形变",
+      "sourceId": "source-18c2f48e83fb33a4f7cca223",
+      "planRunId": "p5-plan-deformation-309",
+      "planOperationId": "p5-plan-deformation-309",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-deformation-309-a",
+          "operationId": "p5-deformation-309-a",
+          "quotaGrantId": "p5-batch-extension-b"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-deformation-309-b",
+          "operationId": "p5-deformation-309-b",
+          "quotaGrantId": "p5-batch-extension-b"
+        }
+      ]
+    },
+    {
+      "key": "deformation-322",
+      "category": "部件形变",
+      "sourceId": "source-7c972562d90db46bc191bff6",
+      "planRunId": "p5-plan-deformation-322",
+      "planOperationId": "p5-plan-deformation-322",
+      "note": "source replaced from group_000310 after PLANNER_CALL_FAILED; operation IDs and quota grant B retained",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-deformation-310-a",
+          "operationId": "p5-deformation-310-a",
+          "quotaGrantId": "p5-batch-extension-b"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-deformation-310-b",
+          "operationId": "p5-deformation-310-b",
+          "quotaGrantId": "p5-batch-extension-b"
+        }
+      ]
+    },
+    {
+      "key": "deformation-321",
+      "category": "部件形变",
+      "sourceId": "source-46695647aa753605c5d30e9e",
+      "planRunId": "p5-plan-deformation-321",
+      "planOperationId": "p5-plan-deformation-321",
+      "variants": [
+        {
+          "index": 0,
+          "runId": "p5-gen-deformation-321-a",
+          "operationId": "p5-deformation-321-a",
+          "quotaGrantId": "p5-batch-extension-b"
+        },
+        {
+          "index": 1,
+          "runId": "p5-gen-deformation-321-b",
+          "operationId": "p5-deformation-321-b",
+          "quotaGrantId": "p5-batch-extension-b"
+        }
+      ]
+    }
+  ]
+}

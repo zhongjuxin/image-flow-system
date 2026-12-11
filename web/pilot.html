@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>I/W · 本地生产工作台</title>
+  <link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/pilot.css"><link rel="stylesheet" href="/pilot6.css"><script src="/pilot.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workspace">跳到工作区</a>
+<aside class="sidebar">
+  <a class="brand" href="/">I/W <span>IMAGE WORKSPACE</span></a>
+  <p class="nav-caption">工作流程</p>
+  <nav aria-label="工作区导航">
+    <button class="nav-item" data-view="prepare"><span>01</span> 批次准备</button>
+    <button class="nav-item" data-view="execute"><span>02</span> 工作流执行</button>
+    <button class="nav-item is-active" data-view="review" aria-current="page"><span>03</span> 人工审核</button>
+    <button class="nav-item" data-view="deliver"><span>04</span> 导出与报告</button>
+    <button class="nav-item advanced-nav" data-view="advanced"><span>＋</span> 高级 / 模拟工具</button>
+  </nav>
+  <div class="sidebar-note"><strong>本机运行 · 人工最终决定</strong><p>AI 只给建议。训练用途与 P6/P7 收费批量尚未授权。</p></div>
+</aside>
+<main id="workspace">
+  <header class="workspace-header"><div><p class="eyebrow">LOCAL IMAGE OPERATIONS</p><h1 id="view-title">人工审核</h1></div><span class="badge">本地生产工作台</span></header>
+  <section class="context-bar" aria-label="当前运行">
+    <label>当前运行 ID<input id="run" placeholder="输入已有运行 ID（可选）" maxlength="80"></label>
+    <button id="refresh" class="secondary">载入 / 刷新</button><button id="pause" class="secondary">暂停当前运行</button>
+    <p id="mode-note">审核已有结果请直接载入 P5，无需新建任务。</p>
+  </section>
+  <p id="notice" role="status" aria-live="polite">先选审核范围，再查看图片；这里不会自动生成或批准图片。</p>
+
+  <section data-panel="review" class="view-panel">
+    <div class="page-intro"><div><h2>审核已有候选</h2><p>① 载入结果　② 点击图片弹窗对比　③ 填理由并决定。看不清时保留待审，不强行通过。</p></div></div>
+    <section class="panel" aria-label="批量审核范围">
+      <div class="toolbar"><label>审核范围<select id="review-scope"><option value="p5">P5 · 已完成的 19 张</option><option value="batch">当前冻结批次（执行页选择）</option></select></label><label>筛选<select id="p5-filter"><option value="">全部</option><option value="review_pending">待审核</option><option value="approved">已通过</option><option value="rejected">已淘汰</option><option value="deferred">待定</option></select></label><label>类别<select id="review-category"><option value="">全部类别</option></select></label><button id="p5-load">载入审核结果</button><button id="p5-refresh" class="secondary">刷新总览</button></div>
+      <div id="review-counts" class="review-summary">尚未载入 · 审核不会产生模型调用</div>
+      <div id="p5-batch" class="artifact-list"><p class="empty">点击“载入审核结果”，无需逐个输入运行 ID。</p></div>
+      <div class="pagination"><button id="review-first" class="secondary">批次首页</button><button id="review-next" class="secondary" disabled>批次下一页</button><span id="review-page">每页最多 12 张；P5 固定 19 张</span></div>
+    </section>
+    <details class="panel"><summary>查看当前单个运行的结果与重审</summary>
+      <div class="review-tools"><label>筛选<select id="filter"><option value="">全部结果</option><option value="review_pending">待审核</option><option value="approved">已通过</option><option value="rejected">已淘汰</option><option value="redo_requested">标记重做</option><option value="revoked">已撤销</option></select></label><button class="secondary" id="first">首页</button><button class="secondary" id="next">下一页</button><span id="page-label">每页 12 张</span></div>
+      <div id="artifacts" class="artifact-list"><p class="empty">在顶部输入已有运行 ID 并载入。</p></div>
+    </details>
+  </section>
+
+  <section data-panel="prepare" class="view-panel" hidden>
+    <div class="page-intro"><div><h2>先选原图，再冻结清单</h2><p>只读扫描 → 每张原图确认类别 → 核对“原图数×4”和规划/生图/审核三阶段预算 → 冻结待批准清单。冻结不执行、不调用模型。</p></div></div>
+    <section class="panel"><h3>1 / 只读扫描素材目录</h3>
+      <div class="toolbar"><label>素材目录<select id="m-source"></select></label><button id="m-options" class="secondary">刷新目录选项</button><button id="m-scan" class="dark">扫描（只读）</button></div>
+      <label class="check-label"><input id="m-confirm" type="checkbox">我确认只读扫描该目录；不移动、不修改原图，也不上传。</label>
+      <p id="m-checks" class="muted">正在读取本机环境…</p>
+      <p id="m-summary" class="review-summary">尚未扫描 · 扫描不会产生模型调用</p>
+      <div class="toolbar"><label>类别筛选<select id="m-filter"><option value="">全部</option></select></label><label>每页<select id="m-limit"><option>12</option><option>24</option><option value="48">48</option></select></label><button id="m-first" class="secondary">首页</button><button id="m-next" class="secondary" disabled>下一页</button><button id="m-select-all" class="secondary">全选/取消全选</button><span id="m-page" class="muted"></span></div>
+      <div id="m-groups" class="artifact-list"><p class="empty">先选择目录并扫描；同一原图组在同一类别只算一次，每张选定原图生成 4 个变体；同图跨类别各算一项。</p></div>
+    </section>
+    <section class="panel"><h3>2 / 核对三阶段预算与归档根</h3>
+      <div class="toolbar"><label>批次 ID<input id="m-batch" maxlength="80" placeholder="例如 p6-candidates-001"></label><span class="muted">每张选定原图固定生成 4 个有实际差异的变体</span></div>
+      <div id="m-budgets" class="quota-grid"><p class="empty">选择原图后显示规划、生图、AI 审核的基础次数、10% 余量和总上限。</p></div>
+      <div class="toolbar"><label>G盘归档根<select id="m-archive"></select></label></div>
+      <label class="check-label"><input id="m-budget" type="checkbox">我确认三阶段基础次数、10% 余量与总上限；超限停止，需另行授权。</label>
+      <label class="check-label"><input id="m-destination" type="checkbox">我确认在归档根下新建 P6/批次ID，不覆盖已有文件。</label>
+      <button id="m-freeze" class="dark">冻结清单（不执行、不收费）</button>
+      <p id="m-freeze-result" class="review-summary"></p>
+    </section>
+    <details class="panel" id="single-tools"><summary>单任务工具 · 规划 → 选变体 → 生图 → 审核</summary>
+      <p>只用于新任务。审核已有 P5 结果请使用“人工审核”页。密钥只从启动服务的终端环境读取。</p>
+      <h3>1 / 选择原图并冻结</h3>
+      <div class="toolbar"><button id="single-sources" class="secondary">读取已索引原图</button><label>原图<select id="single-source"></select></label><label>集合<select id="single-collection"><option value="unassigned">未分配候选</option><option value="calibration">校准专用</option></select></label></div>
+      <label>实际指令（留空先规划）<textarea id="single-instruction" maxlength="4000"></textarea></label>
+      <div class="actions"><button id="single-create">创建并预览单任务</button><button id="single-status" class="secondary">查看单任务状态</button><button id="single-resume" class="secondary">解除暂停（不执行）</button></div>
+      <div id="single-preview"></div>
+      <h3>2 / 核对摘要与上传范围，再批准阶段</h3>
+      <label>本次批准理由<textarea id="single-reason" maxlength="2000"></textarea></label><label class="check-label"><input id="single-upload" type="checkbox">我确认该阶段原图／结果可传输给已配置中转站，接受显示的调用上限。</label>
+      <div class="toolbar"><label>阶段<select id="single-stage"><option value="plan">原图规划（最多2次，含修复）</option><option value="generate">生图（最多1次）</option><option value="review">配对审核（最多1次）</option></select></label><button id="single-approve">批准当前摘要与阶段</button><button id="single-execute" class="dark">执行／恢复已批准阶段</button></div>
+      <h3>3 / 冻结规划变体，不自动生成</h3>
+      <div class="toolbar"><label>变体序号（从0开始）<input id="single-variant" type="number" min="0" max="4" value="0"></label><label>新候选运行ID<input id="single-child" maxlength="80"></label><button id="single-select" class="secondary">冻结所选变体（不生成）</button></div>
+      <details><summary>技术状态</summary><pre id="single-log">尚未载入。</pre></details>
+    </details>
+  </section>
+
+  <section data-panel="execute" class="view-panel" hidden>
+    <div class="page-intro"><div><h2>在 n8n 看见真实流程</h2><p>n8n 负责逐步推进，宿主程序负责图片和防重。查询进度不会发出生成请求。</p></div><a class="button secondary" href="http://127.0.0.1:5678/" target="_blank" rel="noopener">打开 n8n 编辑器 ↗</a></div>
+    <section class="panel"><h3>1 / 载入本地冻结清单</h3><div class="toolbar"><label>批次 ID<input id="batch-id" maxlength="80" placeholder="例如 p6-candidates-001"></label><button id="batch-load">载入 / 预检批次</button></div><div id="batch-preview" class="empty">尚未载入批次。已有 P5 审核不需要这一步。</div>
+      <h3>2 / 批准本清单（不执行）</h3><label>批准理由<textarea id="batch-reason" maxlength="2000"></textarea></label><label class="check-label"><input id="batch-upload" type="checkbox">确认清单内图片上传范围与分项请求上限，不授予训练用途。</label><button id="batch-approve">批准冻结清单</button>
+    </section>
+    <section class="panel"><h3>3 / n8n 执行与本地进度</h3><ol class="flow-strip"><li>校验批准</li><li>下一步 202</li><li>等待并查询</li><li>完成或人工处理</li></ol><p>在 n8n“Image Batch / Execute”里填写批次 ID 与清单摘要，手动点 Execute Workflow。宿主 worker 必须在持有密钥的 PowerShell 中运行。这里不直接替 n8n 循环执行。</p><div class="actions"><button id="batch-status" class="secondary">刷新进度</button><button id="batch-pause" class="secondary">暂停下一步</button><button id="batch-resume" class="secondary">确认恢复（不自动重发）</button></div><p id="batch-state">尚未载入。</p><div id="batch-events" class="event-list"></div><details><summary>批次技术状态</summary><pre id="batch-log">尚未载入。</pre></details></section>
+    <section class="panel"><h3>运行与存储边界</h3><p>活跃数据库在 F:；G: 断开时先阻断素材读取。n8n 历史保存使用可选配置，尚未启用或迁盘；历史只包含控制元数据，不含图片与 API key。步骤说明见操作手册。</p></section>
+  </section>
+
+  <section data-panel="deliver" class="view-panel" hidden>
+    <div class="page-intro"><div><h2>只导出人工通过项</h2><p>当前运行与整个批次分开操作；已有效导出的包直接复用，不重复打包。</p></div></div>
+    <section class="panel"><h3>全部候选归档与通过项交付</h3>
+      <p>归档包含全部成功候选（含 AI 不通过和人工淘汰）；通过项单独成包。金额必须用中转站账单对账。</p>
+      <div class="actions"><button id="batch-report" class="secondary">生成批次汇总</button><button id="batch-archive" class="dark">归档全部候选</button><button id="batch-verify-archive" class="secondary">校验归档</button><button id="batch-deliver" class="dark">交付通过项</button><button id="batch-verify-delivery" class="secondary">校验最近交付</button></div>
+      <label class="check-label"><input id="archive-confirm" type="checkbox">我确认在冻结的 G 盘归档根下写入 P6/批次ID；不修改原图，也不删除 F 盘证据。</label>
+      <label class="check-label"><input id="deliver-confirm" type="checkbox">我确认把人工通过项复制到同一批次的“通过项交付”；淘汰、待审、待定不会写入。</label>
+      <pre id="batch-report-log">尚无批次汇总。</pre>
+    </section>
+    <section class="panel"><h3>当前批次</h3><div class="actions"><button id="batch-export">导出当前冻结批次通过项</button><button id="p5-export" class="secondary">导出 / 校验 P5 通过项</button></div><pre id="batch-export-log">尚无批次导出记录。</pre></section>
+    <section class="panel"><h3>当前单个运行</h3><button id="export">导出当前运行通过项</button><div id="exports" class="exports"><p>顶部载入运行后显示导出记录。</p></div></section>
+  </section>
+
+  <section data-panel="advanced" class="view-panel" hidden>
+    <div class="page-intro"><div><h2>高级 / 模拟工具</h2><p>以下按钮不用于审核真实结果。保留兼容工具，不在日常人审页展示。</p></div></div>
+    <section class="panel"><h3>模拟批次控制 · 仅几何夹具</h3><div class="toolbar" aria-label="批次控制"><label>任务数量<select id="count"><option value="20">20 · 功能检查</option><option value="300">300 · 模拟验证</option><option value="1000">1,000 · 模拟验证</option></select></label><label>累计模拟请求上限<input id="max-requests" type="number" min="1" max="3000" value="40"></label><label>并发<select id="concurrency"><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option></select></label><button id="create">创建模拟测试批次</button><button class="dark" id="start">启动 / 续跑模拟批次</button></div></section>
+    <section class="metrics" aria-label="当前运行统计"><div><span>任务</span><strong id="tasks">—</strong></div><div><span>请求映射</span><strong id="submitted">—</strong></div><div><span>已保存</span><strong id="stored">—</strong></div><div><span>Unknown</span><strong id="unknown">—</strong></div></section>
+    <details class="panel"><summary>尝试与状态核实（假供应商）</summary><div class="review-tools"><label>状态<select id="attempt-filter"><option value="unknown">Unknown</option><option value="failed">失败</option><option value="">全部尝试</option></select></label><button id="attempt-first" class="secondary">首页</button><button id="attempt-next" class="secondary">下一页</button></div><div id="attempts" class="artifact-list"></div></details>
+    <details class="panel"><summary>当前运行状态与恢复日志</summary><pre id="log">尚未载入。</pre></details>
+  </section>
+</main>
+<dialog id="image-dialog" aria-labelledby="image-title">
+  <div class="dialog-header"><div><h2 id="image-title">原图 / 结果对比</h2><p id="image-subtitle"></p></div><button id="image-close" class="secondary" aria-label="关闭图片对比">关闭 ×</button></div>
+  <div class="dialog-toolbar" aria-label="图片对比工具"><button id="image-source" class="secondary">原图 · 1</button><button id="image-target" class="secondary">结果 · 2</button><button id="image-both" class="secondary">并排 · 3</button><button id="image-out" class="secondary" aria-label="缩小图片">−</button><span id="image-scale">适应窗口</span><button id="image-in" class="secondary" aria-label="放大图片">＋</button><button id="image-fit" class="secondary">适应窗口</button><button id="image-native" class="secondary">原尺寸</button><button id="image-reset" class="secondary">重置位置</button></div>
+  <div id="image-viewport" class="image-viewport" tabindex="0" aria-label="图片查看区，可拖动，按1原图、2结果、3并排"><div id="image-canvas" class="image-canvas"><figure id="image-source-figure"><img id="image-source-img" alt="原图"><figcaption>原图 / Source</figcaption></figure><figure id="image-target-figure"><img id="image-target-img" alt="结果图"><figcaption>结果 / Target</figcaption></figure></div></div>
+  <details class="dialog-description" open><summary>实际指令与 AI 建议（不是人工决定）</summary><p id="image-instruction"></p><p id="image-ai"></p></details>
+</dialog>
+</body>
+</html>

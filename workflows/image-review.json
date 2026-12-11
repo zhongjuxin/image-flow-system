@@ -1,0 +1,135 @@
+{
+  "id": "imageReviewLocal03",
+  "name": "Image / 03 · Record Human Review",
+  "nodes": [
+    {
+      "id": "manual-start",
+      "name": "Manual Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "review-settings",
+      "name": "Review Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{run_id:'replace-with-run-id',artifact_id:'',decision:'',actor:'local-reviewer',reason:''}}];"
+      }
+    },
+    {
+      "id": "validate-review-decision",
+      "name": "Validate Review Decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const v=$input.first().json;if(!v.run_id||!v.artifact_id||!['approve','reject','redo'].includes(v.decision)||!v.actor||!v.reason?.trim())throw new Error('REVIEW_INPUT_REQUIRED');return [{json:v}];"
+      }
+    },
+    {
+      "id": "record-per-image-review",
+      "name": "Record Per Image Review",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ \"http://image-api:3210/api/runs/\" + $json.run_id + \"/review\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Image-Workflow",
+              "value": "local-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({artifact_id:$json.artifact_id,decision:$json.decision,actor:$json.actor,reason:$json.reason}) }}",
+        "options": {
+          "timeout": 30000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 100
+            }
+          },
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Start": {
+      "main": [
+        [
+          {
+            "node": "Review Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Settings": {
+      "main": [
+        [
+          {
+            "node": "Validate Review Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Review Decision": {
+      "main": [
+        [
+          {
+            "node": "Record Per Image Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false
+  },
+  "pinData": {},
+  "tags": []
+}

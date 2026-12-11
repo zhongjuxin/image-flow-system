@@ -1,0 +1,122 @@
+{
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "executionTimeout": 86400
+  },
+  "pinData": {},
+  "tags": [],
+  "id": "imageBatchpause",
+  "name": "Image Batch / pause · Bound Control",
+  "nodes": [
+    {
+      "id": "manual-start",
+      "name": "Manual Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "batch-settings",
+      "name": "Batch Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{json:{batchId:'replace-with-batch-id',fingerprint:'replace-with-manifest-sha256'}}];"
+      }
+    },
+    {
+      "id": "validate-batch",
+      "name": "Validate Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const v=$input.first().json;if(typeof v.batchId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(v.batchId)||v.batchId==='replace-with-batch-id'||!/^[a-f0-9]{64}$/.test(v.fingerprint))throw Error('BATCH_SETTINGS_REQUIRED');return [{json:v}];"
+      }
+    },
+    {
+      "id": "batch-pause",
+      "name": "Batch pause",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ \"http://image-api:3210/api/pilot/batches/\" + $('Batch Settings').first().json.batchId + \"/pause\" }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Image-Workflow",
+              "value": "local-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ fingerprint: $(\"Batch Settings\").first().json.fingerprint }) }}",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Start": {
+      "main": [
+        [
+          {
+            "node": "Batch Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Batch Settings": {
+      "main": [
+        [
+          {
+            "node": "Validate Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Batch": {
+      "main": [
+        [
+          {
+            "node": "Batch pause",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

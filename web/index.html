@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image Workflow · 本地工作台</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<a class="skip" href="#workspace">跳到工作区</a>
+<header><a class="brand" href="/">I/W <span>Image Workflow</span></a><span class="badge">LOCAL · SIMULATION</span></header>
+<main id="workspace">
+<section class="hero"><div><p class="eyebrow">IMAGE DATA OPERATIONS / 01</p><h1>从任务，到可追溯的结果。</h1><p class="intro">本地生成编排、逐图审核与数据导出。当前为技术模拟，真实 API 保持关闭。</p></div><div class="safety"><span class="dot"></span><strong>零外部图像调用</strong><p>模拟图片不满足编辑指令，也不可用于训练。审核人名称仅作本地记录，不代表团队身份认证。</p></div></section>
+<section class="toolbar" aria-label="运行控制"><label>运行 ID<input id="run-id" placeholder="留空创建新运行" maxlength="80"></label><label>操作者<input id="actor" value="local-operator" maxlength="80"></label><button id="create">新建运行</button><button class="secondary" id="load">载入 / 刷新</button><button class="secondary" id="resume">恢复保存</button><button class="dark" id="export">导出通过项</button></section>
+<p id="notice" role="status" aria-live="polite">准备就绪。新建运行以登记三条技术样例。</p>
+<section class="metrics" aria-label="运行统计"><div><span>任务</span><strong id="task-count">—</strong></div><div><span>已预留请求</span><strong id="request-count">—</strong></div><div><span>待审核</span><strong id="pending-count">—</strong></div><div><span>通过</span><strong id="approved-count">—</strong></div></section>
+<section><div class="section-heading"><h2>任务队列</h2><span>持久化 · 防重 · 有界恢复</span></div><div id="tasks" class="task-list"><p class="empty">还没有载入运行。</p></div></section>
+<section><div class="section-heading"><h2>逐图审核</h2><span>只有通过项进入模拟导出</span></div><div id="artifacts" class="artifact-list"><p class="empty">保存结果后，原图和结果会在这里并排显示。</p></div></section>
+<section class="trace"><h2>恢复与导出记录</h2><pre id="trace">尚无运行记录。</pre></section>
+</main><footer>Image Workflow / 0.3.0 <span>仅回环地址访问 · simulation_only · training_eligible: false</span></footer>
+</body></html>

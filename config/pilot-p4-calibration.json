@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "id": "data-one-p4-closeout-v1",
+  "approved": true,
+  "scope": "four fixed cross-category small samples and one review-only unedited-source control; stop on unknown or needs_human; not formal batch testing",
+  "batch_permitted": false,
+  "source_upload_authorized": true,
+  "review_upload_authorized": true,
+  "snapshot": "runtime-data/vision/dataset-3373b25921b08277-f6a2334d/index.json",
+  "datasetId": "3373b25921b0827790ee84208f81a92430f918a0822840abcb757f2ddb1bdef1",
+  "rulesVersion": "data-one-draft-1",
+  "generationModel": "gpt-image-2.5-sunburst",
+  "reviewModel": "gpt-6.1-sol",
+  "baseUrl": "https://api.example.com/v1",
+  "allowedHosts": ["api.example.com"],
+  "maxGenerationRequests": 4,
+  "maxVisionRequests": 13,
+  "maxPlanningRequestsPerCase": 2,
+  "maxReviewRequestsPerCase": 1,
+  "cases": [
+    { "id": "p4-bolt-loose-000219-v1", "category": "螺栓松动", "sourceId": "source-a648c3af37232669de4e335b", "sourceSha256": "b7339dd840f0d8743198e2a25765bec00e87ab5bc170ec0cb4b7ed54800dd7ec" },
+    { "id": "p4-bolt-missing-000213-v1", "category": "螺栓缺失", "sourceId": "source-59b109b862e45c475b875270", "sourceSha256": "8eb09f1607db7f8fe2a3706afceda476ba3ad6f68badbcab4eb1c6e5e4ca84dc" },
+    { "id": "p4-crack-000313-v1", "category": "裂纹", "sourceId": "source-3dff5927d68897f1dee34ce2", "sourceSha256": "83e450d28a6ca4a083f03d7f0a42b528b52f155313573ea9c4520ddf580cb2b1" },
+    { "id": "p4-deformation-000205-v1", "category": "部件形变", "sourceId": "source-6965507a946c86232c486522", "sourceSha256": "140de8a9fb3b3b8c95ce2c3de3351961b4b05c23e18e4a3fcf0dd98a4f9b2bbb" }
+  ],
+  "negativeControl": {
+    "id": "p4-oil-unedited-control-v1",
+    "category": "漏油",
+    "sourceId": "source-9ac9f302c9838d2119180840",
+    "sourceSha256": "c670238ffc8bd8001c53b8a877d424d027f6e2cccd1af720777e5b34f57d72dd",
+    "instruction": "仅在右下方倾斜圆柱形组件上端盖与筒体的可见接合缝处添加中等程度局部渗油。油迹从接缝前侧连续起始，在接缝下方筒体表面形成一条顺重力方向的短流痕，边缘不规则、逐渐变细，末端附着于表面。保留金属轮廓，不生成悬浮油滴或地面积油。",
+    "expected": "fail",
+    "provenance": "synthetic"
+  },
+  "uncertaintyControl": { "mode": "local_missing_instruction", "expected": "uncertain", "external_requests": 0 },
+  "auto_approve": false,
+  "training_eligible": false
+}

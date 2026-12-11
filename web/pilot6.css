@@ -1,0 +1,11 @@
+.quota-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.quota-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.quota-grid input{width:100%}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+.material-card .compare img{max-height:180px}
+.material-card .toolbar select{min-width:150px}
+.material-card .state-badge{margin-left:4px}
+.budget-box{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--white)}
+.budget-box span{font-size:12px;color:var(--muted)}
+.budget-box strong{font-size:16px}
+.budget-box small{font-size:11px;color:var(--muted)}

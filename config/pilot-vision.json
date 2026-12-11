@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "approved": true,
+  "approval_scope": "one selected data-one source; planning only; max 3 vision requests total including schema repair; no generation, review or batch execution",
+  "readiness_note": "单张真实 PNG 规划及另行授权的配对审核已有结果证据；本配置仍只授权原单张规划，不授予批量或训练用途。",
+  "baseUrl": "https://api.example.com/v1",
+  "model": "gpt-6.1-sol",
+  "model_source": "user_selected",
+  "capabilities_verified": true,
+  "allowedHosts": ["api.example.com"],
+  "maxRequests": 3,
+  "source_upload_authorized": true,
+  "singleSample": {
+    "operation": "plan",
+    "datasetId": "3373b25921b0827790ee84208f81a92430f918a0822840abcb757f2ddb1bdef1",
+    "sourceId": "source-9ac9f302c9838d2119180840",
+    "sourceSha256": "c670238ffc8bd8001c53b8a877d424d027f6e2cccd1af720777e5b34f57d72dd",
+    "rulesVersion": "data-one-draft-1"
+  },
+  "mode": "shadow_only",
+  "auto_approve": false,
+  "human_final_decision": true,
+  "secrets_note": "不保存密钥；用户可在当前终端将同站 key 显式设置为 VISION_API_KEY，不自动读取浏览器或其它进程凭据。"
+}

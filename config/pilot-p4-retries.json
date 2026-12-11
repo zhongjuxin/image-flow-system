@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "calibrationId": "data-one-p4-closeout-v1",
+  "batch_permitted": false,
+  "scope": "one separately authorized second generation attempt for bolt-loose; retain old unknown, reuse completed plan and do not reset cumulative limits",
+  "quotaRecoveries": [
+    {
+      "approved": true,
+      "previousSampleId": "p4-deformation-000205-v1",
+      "sourceSha256": "140de8a9fb3b3b8c95ce2c3de3351961b4b05c23e18e4a3fcf0dd98a4f9b2bbb",
+      "retryId": "p4-deformation-000205-quota-recovery2",
+      "attemptNo": 2,
+      "predecessorAttemptNo": 1,
+      "predecessorScopeSha256": "d29ba803b9e64b7fe742062b7b760d92354b2e603932a7625bd8a7cad7c7c70c",
+      "cause": "REQUEST_CAP_REACHED",
+      "maxGenerationRequests": 1,
+      "duplicate_charge_risk_accepted": true,
+      "evidenceRef": "user-approved-P4-testing-with-fees"
+    }
+  ],
+  "recoveries": [
+    {
+      "approved": true,
+      "previousSampleId": "p4-bolt-loose-000219-v1",
+      "sourceSha256": "b7339dd840f0d8743198e2a25765bec00e87ab5bc170ec0cb4b7ed54800dd7ec",
+      "retryId": "p4-bolt-loose-000219-dns-recovery3",
+      "attemptNo": 3,
+      "predecessorAttemptNo": 2,
+      "predecessorScopeSha256": "9a8c4aa3dfaf00606a1185e29e361da37878557afd8ffb212229c1103a6471fa",
+      "cause": "DNS_LOOKUP_FAILED",
+      "maxGenerationRequests": 1,
+      "duplicate_charge_risk_accepted": true,
+      "evidenceRef": "user-approved-P4-testing-with-fees"
+    }
+  ],
+  "approvals": [
+    {
+      "approved": true,
+      "previousSampleId": "p4-bolt-loose-000219-v1",
+      "sourceSha256": "b7339dd840f0d8743198e2a25765bec00e87ab5bc170ec0cb4b7ed54800dd7ec",
+      "retryId": "p4-bolt-loose-000219-attempt2",
+      "attemptNo": 2,
+      "maxGenerationRequests": 1,
+      "duplicate_charge_risk_accepted": true,
+      "evidenceRef": "user-explicit-paid-P4-testing-approval"
+    }
+  ]
+}

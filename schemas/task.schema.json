@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:image-workflows:task:1.0",
+  "title": "Image edit task input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "batch_id", "task_id", "source_id", "source_group_id", "split", "input_images", "edit_type", "instruction", "preserve_attributes", "preset_id", "candidate_count", "require_pre_approval", "require_post_review", "rights"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "batch_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
+    "task_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
+    "source_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
+    "source_group_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
+    "split": { "enum": ["train", "validation", "test"] },
+    "input_images": { "type": "array", "minItems": 1, "maxItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 240 } },
+    "edit_type": { "enum": ["background_change", "color_change", "object_removal", "text_change", "local_edit"] },
+    "instruction": { "type": "string", "minLength": 1, "maxLength": 4000 },
+    "preserve_attributes": { "type": "array", "maxItems": 20, "uniqueItems": true, "items": { "type": "string", "minLength": 1, "maxLength": 200 } },
+    "preset_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$" },
+    "candidate_count": { "type": "integer", "minimum": 1, "maximum": 1 },
+    "require_pre_approval": { "const": true },
+    "require_post_review": { "const": true },
+    "rights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "external_upload_authorized", "training_use_authorized"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "external_upload_authorized": { "type": "boolean" },
+        "training_use_authorized": { "type": "boolean" }
+      }
+    }
+  }
+}

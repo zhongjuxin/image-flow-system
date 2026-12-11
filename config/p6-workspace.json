@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.1",
+  "sources": [
+    { "id": "g-originals", "label": "G盘 data-origin-one（只读，需确认）", "path": "G:/原图数据/data-origin-one" }
+  ],
+  "archives": [
+    { "id": "g-p6-archive", "label": "G盘P6归档根（需确认；代码追加 P6/批次ID）", "path": "G:/Image生图数据/系统交付" }
+  ],
+  "categories": ["漏油", "螺栓缺失", "螺栓松动", "裂纹", "部件形变"],
+  "variantsPerSource": 4,
+  "note": "来源、归档根与类别均为待用户确认的配置建议；HTTP只接受这里配置的ID，不接受任意磁盘路径。"
+}

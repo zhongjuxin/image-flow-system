@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "approved": true,
+  "id": "p4-deformation-extension-one",
+  "previousLimit": 10,
+  "additionalRequests": 1,
+  "operationIds": ["p4-deformation-000205-quota-recovery2"],
+  "evidenceRef": "user-approved-P4-testing-with-fees",
+  "scope": "one deformation calibration submission after prior quota block; preserve original ten requests and do not permit other operations",
+  "batch_permitted": false
+}

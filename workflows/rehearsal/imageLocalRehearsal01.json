@@ -1,0 +1,220 @@
+{
+  "id": "imageLocalRehearsal01",
+  "name": "演练 / 本地夹具 · 不收费 · 点此执行",
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "01 点击执行开始演练",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "create",
+      "name": "02 登记一个本地夹具任务",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://image-api:3210/api/pilot/runs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Image-Workflow",
+              "value": "local-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\"run_id\":\"n8n-rehearsal-local-v1\",\"count\":1,\"concurrency\":1,\"max_requests\":1}",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "start",
+      "name": "03 启动本地模拟",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://image-api:3210/api/pilot/runs/n8n-rehearsal-local-v1/start",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Image-Workflow",
+              "value": "local-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "wait",
+      "name": "04 等待五秒（不收费）",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "status",
+      "name": "05 查询实际台账状态",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://image-api:3210/api/pilot/runs/n8n-rehearsal-local-v1",
+        "options": {
+          "timeout": 30000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "check",
+      "name": "06 确认演练成功",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const v=$input.first().json;const s=v.stats;if(!s||s.mode!=='simulation_only'||s.tasks!==1||s.stored!==1||s.requestCount!==1||v.active)throw Error('LOCAL_REHEARSAL_NOT_COMPLETE');return [{json:{result:'本地演练完成；不是生图验收',run_id:v.run_id,mode:s.mode,fixture_images:s.stored,simulated_requests:s.requestCount,real_api_requests:0,training_eligible:false,note:'重复执行复用同一夹具任务，不创建真实调用。现在可以打开前面节点查看输入输出；不要Publish。'}}];"
+      }
+    },
+    {
+      "id": "guide",
+      "name": "操作说明 · 不收费",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ],
+      "parameters": {
+        "content": "## 不收费演练：直接点下方 Execute Workflow\n\n只处理1张预制几何夹具；不是原图编辑，不调用中转站，不需要API key。\n\n节点依次：登记任务 → 启动模拟 → 等待5秒 → 查询真实台账 → 确认完成。\n\n绿勾表示节点完成。点节点看右侧 Output。等待期间黄色/转圈正常。\n\n固定运行ID可重复执行：累计模拟请求始终1，真实请求始终0。\n\n不自动人审、不导出、不Publish；不改P5、P6/P7或旧画布。",
+        "width": 640,
+        "height": 320
+      }
+    }
+  ],
+  "connections": {
+    "01 点击执行开始演练": {
+      "main": [
+        [
+          {
+            "node": "02 登记一个本地夹具任务",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "02 登记一个本地夹具任务": {
+      "main": [
+        [
+          {
+            "node": "03 启动本地模拟",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "03 启动本地模拟": {
+      "main": [
+        [
+          {
+            "node": "04 等待五秒（不收费）",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "04 等待五秒（不收费）": {
+      "main": [
+        [
+          {
+            "node": "05 查询实际台账状态",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "05 查询实际台账状态": {
+      "main": [
+        [
+          {
+            "node": "06 确认演练成功",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "all",
+    "saveDataErrorExecution": "all",
+    "saveManualExecutions": true,
+    "executionTimeout": 120
+  },
+  "pinData": {},
+  "tags": []
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0",
+  "batch_permitted": false,
+  "candidates": [
+    { "id": "oil-leak-000207-variant02-v1", "category": "漏油", "directory": "runtime-data/p4-samples/oil-leak-000207-variant02-v1", "outputSha256": "41e09b39afbf431dd6b348657b1c08a090a17380a114f02bce448f62aa992bf6" },
+    { "id": "p4-bolt-loose-000219-visible-v1", "caseId": "p4-bolt-loose-000219-v1", "category": "螺栓松动", "directory": "runtime-data/p4-samples/p4-bolt-loose-000219-visible-v1", "outputSha256": "271e2b5246966ba518f9737f1d0bb22306edc6ed1030ada85dfec3a5917f2f52", "supersedes": "p4-bolt-loose-000219-dns-recovery3" },
+    { "id": "p4-bolt-missing-000213-v1", "category": "螺栓缺失", "directory": "runtime-data/p4-calibration/data-one-p4-closeout-v1/p4-bolt-missing-000213-v1/sample", "outputSha256": "6a941fec928af318855fef0e996e589eb1835a3e0b0cdcd0c429e3b615888997" },
+    { "id": "p4-crack-000313-v1", "category": "裂纹", "directory": "runtime-data/p4-calibration/data-one-p4-closeout-v1/p4-crack-000313-v1/sample", "outputSha256": "092cafb0fc2f2019c1bf158d445773cc2c903f5b8dd31077e3a74192d0fa4f30" },
+    { "id": "p4-deformation-000205-quota-recovery2", "caseId": "p4-deformation-000205-v1", "category": "部件形变", "directory": "runtime-data/p4-calibration/data-one-p4-closeout-v1/p4-deformation-000205-v1/sample-attempt-2", "outputSha256": "2c31fb79d4f6883f371470de733271eae634961ebffface9096dfba95067e6ea" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "approved": true,
+  "approved_by": "local-owner",
+  "approved_at": "2026-10-30",
+  "approval_scope": "single-operator local machine; one validation probe per invocation, max 10 requests total",
+  "baseUrl": "https://api.example.com/v1",
+  "model": "gpt-image-2.5-sunburst",
+  "model_confirmed_by": "user selection and stored real response probe-93771850-8c57-40cc-928a-3f4cbb3bc29d; single PNG editing only",
+  "allowedHosts": ["api.example.com"],
+  "budgetMode": "request_count",
+  "maxRequests": 10,
+  "source_upload_authorized": true,
+  "user_declared_retention": "none",
+  "retention_verified": false,
+  "training_use_authorized": false,
+  "secrets_note": "No credential is stored here. Set IMAGE_API_KEY in the current terminal only."
+}

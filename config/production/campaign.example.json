@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "mode": "production",
+  "status": "blocked",
+  "_comment": "生产配置样例。真实调用前必须由管理员填充无秘密引用并人工批准；任何 secret 值都不得写入本文件。",
+  "campaign_defaults": {
+    "target_accepted_count": 100000,
+    "max_successful_candidates": 125000,
+    "max_generation_requests": 131579,
+    "budget_currency": "USD",
+    "budget_limit_micros": null,
+    "auto_accept_enabled": false
+  },
+  "providers": {
+    "image_profile_ref": null,
+    "planner_model_id": null,
+    "judge_model_id": null,
+    "credential_secret_ref": null,
+    "submit_endpoint": null,
+    "query_endpoint": null,
+    "execution_mode": null,
+    "allowed_result_hosts": []
+  },
+  "limits": {
+    "max_concurrency": 2,
+    "requests_per_minute": null,
+    "images_per_minute": null,
+    "query_interval_ms": 5000,
+    "query_max_attempts": 50,
+    "query_deadline_minutes": 20
+  },
+  "quality": {
+    "review_policy_id": null,
+    "auto_accept_min_sample": 299,
+    "auto_accept_max_upper_bound": 0.01,
+    "alpha": 0.05,
+    "human_review_fraction": 0.1,
+    "spot_check_fraction": 0.01
+  },
+  "storage": {
+    "root_ref": "production",
+    "export_shard_size": 1000,
+    "min_free_ratio": 0.2
+  },
+  "deployment": {
+    "bind_host": "127.0.0.1",
+    "api_port": 3210,
+    "n8n_port": 5678,
+    "auth_provider_ref": null
+  },
+  "approvals": {
+    "owner": null,
+    "budget_approved_by": null,
+    "budget_approved_at": null,
+    "deployment_approved_by": null,
+    "deployment_approved_at": null
+  }
+}
